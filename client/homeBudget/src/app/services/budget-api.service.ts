@@ -13,6 +13,13 @@ export class BudgetApiService {
   base: string = environment.apiUrl;
   http: HttpClient = inject(HttpClient);
 
+  getChartData(month: number, year: number): Observable<any> {
+    const params = new HttpParams().set('month', month).set('year', year);
+    return this.http
+      .get<ApiResponse<any>>(`${this.base}/stats`, { params })
+      .pipe(map(r => r.data));
+  }
+
 
   getCategories(): Observable<Category[]> {
     return this.http

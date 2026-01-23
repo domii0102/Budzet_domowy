@@ -2,6 +2,7 @@
 <div class="page">
   <h1 class="title">BudgetApp</h1>
 
+  <div class="nav">
   <div class="monthbar">
   <button class="nav-btn" type="button" (click)="prevMonth()">‹</button>
 
@@ -23,10 +24,24 @@
   </select>
 
   <button class="nav-btn" type="button" (click)="nextMonth()">›</button>
+  
+</div>
+<div class="buttons">
+    <button class="action" type="button" [disabled]="transactionsButtonIsDisabled" (click)="changeContent()">
+      Transactions
+    </button>
+    <button class="action" type="button" [disabled]="statisticsButtonIsDisabled" (click)="changeContent()">
+      Statistics
+    </button>
+  </div>
 </div>
 
-
 <main class="content">
+  @if (content === 'stats') {
+    <app-stats-view [month]="month" [year]="year"></app-stats-view>
+  }
+  @else {
   <app-main-view [month]="month" [year]="year"></app-main-view>
+  }
 </main>
 

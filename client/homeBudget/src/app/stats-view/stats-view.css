@@ -1,0 +1,22 @@
+.charts {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 40px;
+    margin-top: 100px;
+}
+
+
+.bar-chart {
+  display: block;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.doughnut-chart {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}

@@ -1,18 +1,19 @@
 import { Component, ChangeDetectorRef, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterOutlet } from '@angular/router';
+import { RouterOutlet, RouterLink } from '@angular/router';
 import { MainView } from './main-view/main-view';
+import { StatsView } from './stats-view/stats-view';
 
 @Component({
   selector: 'app-root',
-  imports: [FormsModule, RouterOutlet, MainView],
+  imports: [FormsModule, RouterOutlet, MainView, StatsView, RouterLink],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
   protected readonly title = signal('BudgetApp');
 
-    
+    content: string = 'main';
     today = new Date();
     month: number = this.today.getMonth();
     year: number = this.today.getFullYear();
@@ -25,6 +26,9 @@ export class App {
       { length: 10 },
       (_, i) => this.today.getFullYear() - 5 + i
     );
+
+    transactionsButtonIsDisabled: boolean = true;
+    statisticsButtonIsDisabled: boolean = false;
 
     prevMonth(): void {
     if (this.month > 0) {
@@ -41,6 +45,19 @@ export class App {
     } else {
       this.month = 0;
       this.year = this.year + 1;
+    }
+  }
+
+  changeContent(): void {
+    if (this.content === 'main') {
+      this.content = "stats";
+      this.transactionsButtonIsDisabled = false;
+      this.statisticsButtonIsDisabled = true;
+    }
+    else {
+      this.content = "main";
+      this.transactionsButtonIsDisabled = true;
+      this.statisticsButtonIsDisabled = false;
     }
   }
 }

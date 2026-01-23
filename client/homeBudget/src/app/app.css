@@ -31,6 +31,20 @@
   margin-bottom: 18px;
 }
 
+.buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.nav{
+  display: flex;
+  align-items: left;
+  gap: 20px;
+
+}
+
 .nav-btn {
   border: 1px solid #ddd;
   background: white;
@@ -44,5 +58,20 @@
 .monthbar { position: relative; z-index: 2; }
 .nav-btn { pointer-events: auto; z-index: 3; position: relative; }
 
+.action {
+  border: 0;
+  border-radius: 10px;
+  background: #2f2f2f;
+  color: #fff;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.action span { font-weight: 800; margin-left: 6px; }
+.action:disabled {
+  background: #929292;
+  cursor: default;
+}
 
 

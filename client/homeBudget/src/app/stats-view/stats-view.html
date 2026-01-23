@@ -1,0 +1,19 @@
+
+<div class="charts">
+<div class="bar-chart">
+<canvas baseChart 
+  [data]="getBarChartData()"
+  [labels]="getCategoryNames()"
+  [type]="'bar'">
+</canvas>
+</div>
+
+
+<div class="doughnut-chart">
+<canvas baseChart 
+  [data]="getDoughnutChartData()"
+  [labels]="getCategoryNames()"
+  [type]="'doughnut'">
+</canvas>
+</div>
+</div>

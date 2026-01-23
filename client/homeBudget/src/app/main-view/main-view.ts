@@ -353,6 +353,9 @@ export class MainView implements OnInit {
   closeDeleteConfirmation(): void {
     if (!this.isDeleting) {
       this.isDeleteConfirmationOpen = false;
+      this.deletedCategory = null;
+      this.deletedLimit = null;
+      this.deletedTransaction = null;
     }
   }
 }
