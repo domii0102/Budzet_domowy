@@ -11,16 +11,6 @@ export const routes: Routes = [
 
         path: '',
         component: MainView,
-        children: [
-            {
-                path: 'limits',
-                component: LimitsView
-            },
-            {
-                path: 'categories',
-                component: CategoriesView
-            }
-        ]
     },
     {
         path: 'stats',

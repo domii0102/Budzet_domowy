@@ -55,7 +55,7 @@ export class StatsView {
       labels: this.chartData.map((cat: { name: any; }) => cat.name),
       datasets: [
         {
-          label: 'Wydatki',
+          label: 'Expenses',
           data: this.chartData.map((cat: { total: any; }) => cat.total)
         }
       ]
@@ -68,8 +68,11 @@ export class StatsView {
         labels: this.chartData.map((cat: { name: any; }) => cat.name),
         datasets: [
           {
-            label: 'Wydatki',
-            data: this.chartData.map((cat: { percentage: any; }) => cat.percentage)
+            label: 'Expenses',
+            data: this.chartData.map((cat: any) => {
+                if (this.totalExpenses === 0) return 0;
+                return (cat.total / this.totalExpenses) * 100;
+            })
           }
         ]
       };
@@ -81,5 +84,35 @@ export class StatsView {
     data.datasets[0].data = this.chartData.map((cat: { categoryName: any; }) => cat.categoryName);
     return data;
   };
-
+  public doughnutChartOptions: any = {
+  plugins: {
+    tooltip: {
+      callbacks: {
+        label: (context: any) => {
+          let label = context.label || '';
+          let value = context.raw || 0;
+          return `${label}: ${value.toFixed(2)}%`;
+        }
+      }
+    }
+  }
+};
+  public barChartOptions: any = {
+    plugins: {
+    tooltip: {
+      callbacks: {
+        label: (context: any) => {
+          let label = context.dataset.label || '';
+          if (label) {
+            label += ': ';
+          }
+          if (context.parsed.y !== null) {
+            label += context.parsed.y + ' PLN';
+          }
+          return label;
+        }
+      }
+    }
+  }
+};
 }
