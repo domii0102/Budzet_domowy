@@ -1,6 +1,8 @@
-import { Component, OnInit, ChangeDetectorRef, inject, input } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, inject, input, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { ActivatedRoute, Params, Router } from '@angular/router';
+import { map, Observable } from 'rxjs';
 
 import { BudgetApiService } from '../services/budget-api.service';
 import { TransactionView } from '../transaction-view/transaction-view';
@@ -22,9 +24,9 @@ import { Limit, newLimit } from '../../models/Limit';
 })
 export class MainView implements OnInit {
 
-  month = input.required<number>();
-  year = input.required<number>();
-
+  today = new Date();
+  month = this.today.getMonth();
+  year = this.today.getFullYear();
   categories: Category[] = [];
   transactions: Transaction[] = [];
   limits: Limit[] = [];
@@ -46,15 +48,14 @@ export class MainView implements OnInit {
   limitsButtonIsDisabled: boolean = true;
   categoriesButtonIsDisabled: boolean = false;
 
+  route: ActivatedRoute = inject(ActivatedRoute);
+  router: Router = inject(Router);
   api: BudgetApiService = inject(BudgetApiService);
   cdr: ChangeDetectorRef = inject(ChangeDetectorRef);
 
 
   ngOnInit(): void {
-    this.reload();
-  }
 
-  ngOnChanges(): void {
     this.reload();
   }
 
@@ -64,16 +65,21 @@ export class MainView implements OnInit {
 
 
   reload(): void {
+     this.route.queryParamMap.subscribe(params => {
+      this.month = Number(params.get('month') ?? this.today.getMonth());
+      this.year  = Number(params.get('year')  ?? this.today.getFullYear());
+    
     this.api.getCategories().subscribe(cats => {
       this.categories = Array.isArray(cats) ? cats : [];
-      this.cdr.detectChanges();
+      this.cdr.detectChanges()
 
-      this.api.getTransactions(this.month(), this.year()).subscribe(tr => {
+});
+      this.api.getTransactions(this.month, this.year).subscribe(tr => {
         this.transactions = Array.isArray(tr) ? tr : [];
         this.cdr.detectChanges();
       });
 
-      this.api.getLimits(this.month(), this.year()).subscribe(lm => {
+      this.api.getLimits(this.month, this.year).subscribe(lm => {
         this.limits = Array.isArray(lm) ? lm : [];
         this.cdr.detectChanges();
       });
@@ -178,7 +184,7 @@ export class MainView implements OnInit {
     });
   }
 
-  handleUpdateTransaction(data: Transaction): void { 
+  handleUpdateTransaction(data: Transaction): void {
     if (this.isSaving) return;
     this.isSaving = true;
 
@@ -239,7 +245,7 @@ export class MainView implements OnInit {
     });
   }
 
-  handleUpdateLimit(data: Limit): void { 
+  handleUpdateLimit(data: Limit): void {
     if (this.isSaving) return;
     this.isSaving = true;
 
@@ -287,7 +293,7 @@ export class MainView implements OnInit {
     this.isDeleteConfirmationOpen = true;
   }
 
-  handleDeleteTransaction(transactionId: string): void { 
+  handleDeleteTransaction(transactionId: string): void {
     if (this.isDeleting) return;
     this.isDeleting = true;
 
@@ -327,7 +333,7 @@ export class MainView implements OnInit {
         this.cdr.detectChanges();
       },
     });
-   }
+  }
 
   handleDeleteCategory(categoryId: string): void {
     if (this.isDeleting) return;

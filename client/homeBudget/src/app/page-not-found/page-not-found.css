@@ -1,0 +1,12 @@
+h1 {
+    text-align: center;
+    margin-top: 10vh;
+    font-size: 3rem;
+    font-weight: bold;
+}
+
+img {
+    display: block;
+    margin: 20px auto;
+    max-width: 300px;
+}

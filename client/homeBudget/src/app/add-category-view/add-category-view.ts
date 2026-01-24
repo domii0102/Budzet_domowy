@@ -2,6 +2,7 @@ import { Component, input, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormGroup, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Category } from '../../models/Category';
+import { colorValidator } from '../color-validator';
 
 @Component({
   selector: 'app-add-category-view',
@@ -31,7 +32,7 @@ export class AddCategoryView {
     this.categoryForm = new FormGroup({
       _id: new FormControl(this.category() ? this.category()!._id : null),
       name: new FormControl(this.category() ? this.category()!.name : '', Validators.required),
-      color: new FormControl(this.allowedColors[0]),
+      color: new FormControl(this.allowedColors[0], colorValidator())
     });
   }
 

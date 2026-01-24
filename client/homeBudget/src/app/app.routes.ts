@@ -8,29 +8,25 @@ import { PageNotFound } from './page-not-found/page-not-found';
 
 export const routes: Routes = [
     {
+
         path: '',
-        component: App,
+        component: MainView,
         children: [
             {
-                path: '',
-                component: MainView,
-                children: [
-                    {
-                        path: 'limits',
-                        component: LimitsView
-                    },
-                    {
-                        path: 'categories',
-                        component: CategoriesView
-                    }
-                ]
+                path: 'limits',
+                component: LimitsView
             },
             {
-                path: 'stats',
-                component: StatsView
-            },
+                path: 'categories',
+                component: CategoriesView
+            }
         ]
     },
+    {
+        path: 'stats',
+        component: StatsView
+    },
+
     {
         path: '**',
         component: PageNotFound

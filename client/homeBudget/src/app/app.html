@@ -4,10 +4,10 @@
 
   <div class="nav">
   <div class="monthbar">
-  <button class="nav-btn" type="button" (click)="prevMonth()">‹</button>
+  <button class="nav-btn" type="button" (click)="prevMonth()" (click)="debug()">‹</button>
 
 
-  <select class="select month" [(ngModel)]="month">
+  <select class="select month" [(ngModel)]="month" (ngModelChange)="updateRoute()" (click)="debug()">
     @for (m of months; track $index) {
       <option [ngValue]="$index">
         {{ m }}
@@ -15,7 +15,7 @@
     }
   </select>
 
-  <select class="select year" [(ngModel)]="year">
+  <select class="select year" [(ngModel)]="year" (ngModelChange)="updateRoute()" (click)="debug()">
     @for (y of years; track $index) {
       <option [ngValue]="y">
         {{ y }}
@@ -23,25 +23,24 @@
     }
   </select>
 
-  <button class="nav-btn" type="button" (click)="nextMonth()">›</button>
+  <button class="nav-btn" type="button" (click)="nextMonth()" (click)="debug()">›</button>
   
 </div>
 <div class="buttons">
-    <button class="action" type="button" [disabled]="transactionsButtonIsDisabled" (click)="changeContent()">
+    <button class="action" type="button" [disabled]="transactionsButtonIsDisabled"
+    [routerLink]="['']"
+    [queryParams]="{month: month, year: year}">
       Transactions
     </button>
-    <button class="action" type="button" [disabled]="statisticsButtonIsDisabled" (click)="changeContent()">
+    <button class="action" type="button" [disabled]="statisticsButtonIsDisabled"
+    [routerLink]="['stats']"
+    [queryParams]="{month: month, year: year}">
       Statistics
     </button>
   </div>
 </div>
 
 <main class="content">
-  @if (content === 'stats') {
-    <app-stats-view [month]="month" [year]="year"></app-stats-view>
-  }
-  @else {
-  <app-main-view [month]="month" [year]="year"></app-main-view>
-  }
+  <router-outlet></router-outlet>
 </main>
 
