@@ -6,7 +6,7 @@ html, body {
 
 .layout {
   display: grid;
-  width: 100%;
+  width: 102%;
   grid-template-columns: 2.2fr 0.8fr;
   gap: 30px;
 }
@@ -17,7 +17,7 @@ html, body {
   padding: 20px;
   background: #fff;
   min-height: 520px;
-  width: 100%;
+  width: 360px;
 }
 .panel-header {
   display: flex;
@@ -70,6 +70,7 @@ html, body {
 .price { margin-top: 10px; font-size: 16px; font-weight: 800; }
 
 .limits { display: grid; gap: 12px; }
+.categories { display: grid; gap: 12px; }
 
 
 .select { pointer-events: auto; z-index: 3; position: relative; }

@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: 1fr 50px 40px; 
   align-items: center;
-  gap: 110px;
+  gap: 90px;
   align-items: center;
   border-radius: 14px;
   padding: 14px 12px;
@@ -12,7 +12,7 @@
 .limit-name { font-weight: 600; }
 .limit-value { 
     color: #0a8f2c; 
-    font-weight: 800; 
+    font-weight: 600; 
     white-space: nowrap; 
 }
 .limit.limit-exceeded .limit-value {
