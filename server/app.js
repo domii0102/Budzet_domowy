@@ -14,7 +14,7 @@ const PORT = parseInt(process.env.PORT, 10);
 var app = express();
 
 app.use(cors({
-  origin: "http://localhost:4200"
+  origin: process.env.CLIENT_URL
 }));
 app.set('etag', false);
 app.use(morgan("dev"));
